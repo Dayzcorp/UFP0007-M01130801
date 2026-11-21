@@ -42,7 +42,12 @@ def add_device(devices):
             print("Paper level must be a number.")
             return
 
-        devices.append(Printer(device_id, name, location, int(paper)))
+        paper = int(paper)
+        if paper < 0 or paper > 100:
+            print("Paper level must be between 0 and 100.")
+            return
+
+        devices.append(Printer(device_id, name, location, paper))
         print("Printer added.")
 
     else:
@@ -60,6 +65,37 @@ def search_device(devices):
         print(device.get_device_id(), "-", device.get_name(), "-", device.get_location(), "-", message)
 
 
+def update_device(devices):
+    device_id = input("Enter device ID to update: ")
+    device = find_device(devices, device_id)
+
+    if device is None:
+        print("Device not found.")
+        return
+
+    location = input("New location (press Enter to keep current): ")
+    if location != "":
+        device.set_location(location)
+
+    if isinstance(device, Computer):
+        status = input("New status (online/offline): ")
+        if status != "" and not device.set_status(status):
+            print("Invalid status.")
+            return
+
+    elif isinstance(device, Printer):
+        paper = input("New paper level (0-100): ")
+        if paper != "":
+            if not paper.isdigit():
+                print("Paper level must be a number.")
+                return
+            if not device.set_paper_level(int(paper)):
+                print("Paper level must be between 0 and 100.")
+                return
+
+    print("Device updated.")
+
+
 devices = [
     Computer("C001", "Lab Computer 1", "Lab A", "online"),
     Printer("P001", "Library Printer", "Library", 10)
@@ -70,7 +106,8 @@ while True:
     print("1. View devices")
     print("2. Add device")
     print("3. Search device")
-    print("4. Exit")
+    print("4. Update device")
+    print("5. Exit")
 
     choice = input("Choose an option: ")
 
@@ -81,6 +118,8 @@ while True:
     elif choice == "3":
         search_device(devices)
     elif choice == "4":
+        update_device(devices)
+    elif choice == "5":
         print("Goodbye")
         break
     else:
