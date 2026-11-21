@@ -11,6 +11,55 @@ def show_devices(devices):
         print(device.get_device_id(), "-", device.get_name(), "-", message)
 
 
+def find_device(devices, device_id):
+    for device in devices:
+        if device.get_device_id().lower() == device_id.lower():
+            return device
+    return None
+
+
+def add_device(devices):
+    print("\n1. Computer")
+    print("2. Printer")
+    device_type = input("Choose device type: ")
+
+    device_id = input("Device ID: ")
+    if find_device(devices, device_id) is not None:
+        print("That device ID already exists.")
+        return
+
+    name = input("Name: ")
+    location = input("Location: ")
+
+    if device_type == "1":
+        status = input("Status (online/offline): ")
+        devices.append(Computer(device_id, name, location, status))
+        print("Computer added.")
+
+    elif device_type == "2":
+        paper = input("Paper level (0-100): ")
+        if not paper.isdigit():
+            print("Paper level must be a number.")
+            return
+
+        devices.append(Printer(device_id, name, location, int(paper)))
+        print("Printer added.")
+
+    else:
+        print("Invalid device type.")
+
+
+def search_device(devices):
+    device_id = input("Enter device ID: ")
+    device = find_device(devices, device_id)
+
+    if device is None:
+        print("Device not found.")
+    else:
+        message = "Needs attention" if device.needs_attention() else "OK"
+        print(device.get_device_id(), "-", device.get_name(), "-", device.get_location(), "-", message)
+
+
 devices = [
     Computer("C001", "Lab Computer 1", "Lab A", "online"),
     Printer("P001", "Library Printer", "Library", 10)
@@ -19,13 +68,19 @@ devices = [
 while True:
     print("\nCampus Device Monitor")
     print("1. View devices")
-    print("2. Exit")
+    print("2. Add device")
+    print("3. Search device")
+    print("4. Exit")
 
     choice = input("Choose an option: ")
 
     if choice == "1":
         show_devices(devices)
     elif choice == "2":
+        add_device(devices)
+    elif choice == "3":
+        search_device(devices)
+    elif choice == "4":
         print("Goodbye")
         break
     else:
