@@ -13,6 +13,10 @@ class Device:
     def get_location(self):
         return self.__location
 
+    def set_location(self, location):
+        if location != "":
+            self.__location = location
+
     def needs_attention(self):
         return False
 
@@ -25,6 +29,12 @@ class Computer(Device):
     def get_status(self):
         return self.__status
 
+    def set_status(self, status):
+        if status.lower() == "online" or status.lower() == "offline":
+            self.__status = status
+            return True
+        return False
+
     def needs_attention(self):
         return self.__status.lower() != "online"
 
@@ -36,6 +46,12 @@ class Printer(Device):
 
     def get_paper_level(self):
         return self.__paper_level
+
+    def set_paper_level(self, paper_level):
+        if 0 <= paper_level <= 100:
+            self.__paper_level = paper_level
+            return True
+        return False
 
     def needs_attention(self):
         return self.__paper_level < 20
