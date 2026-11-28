@@ -106,10 +106,28 @@ def save_devices(devices):
             writer.writerow(device.to_row())
 
 
-devices = [
-    Computer("C001", "Lab Computer 1", "Lab A", "online"),
-    Printer("P001", "Library Printer", "Library", 10)
-]
+def device_from_row(row):
+    if row[0] == "computer":
+        return Computer(row[1], row[2], row[3], row[4])
+    elif row[0] == "printer":
+        return Printer(row[1], row[2], row[3], int(row[4]))
+
+
+def load_devices():
+    devices = []
+    try:
+        with open(FILENAME, "r", newline="") as f:
+            reader = csv.reader(f)
+            for row in reader:
+                device = device_from_row(row)
+                if device is not None:
+                    devices.append(device)
+    except FileNotFoundError:
+        print("No saved devices yet.")
+    return devices
+
+
+devices = load_devices()
 
 while True:
     print("\nCampus Device Monitor")
