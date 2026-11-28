@@ -1,4 +1,7 @@
+import csv
 from devices import Computer, Printer
+
+FILENAME = "devices.csv"
 
 
 def show_devices(devices):
@@ -96,6 +99,13 @@ def update_device(devices):
     print("Device updated.")
 
 
+def save_devices(devices):
+    with open(FILENAME, "w", newline="") as f:
+        writer = csv.writer(f)
+        for device in devices:
+            writer.writerow(device.to_row())
+
+
 devices = [
     Computer("C001", "Lab Computer 1", "Lab A", "online"),
     Printer("P001", "Library Printer", "Library", 10)
@@ -120,6 +130,7 @@ while True:
     elif choice == "4":
         update_device(devices)
     elif choice == "5":
+        save_devices(devices)
         print("Goodbye")
         break
     else:

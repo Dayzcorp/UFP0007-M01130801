@@ -35,6 +35,9 @@ class Computer(Device):
             return True
         return False
 
+    def to_row(self):
+        return ["computer", self.get_device_id(), self.get_name(), self.get_location(), self.__status]
+
     def needs_attention(self):
         return self.__status.lower() != "online"
 
@@ -52,6 +55,9 @@ class Printer(Device):
             self.__paper_level = paper_level
             return True
         return False
+
+    def to_row(self):
+        return ["printer", self.get_device_id(), self.get_name(), self.get_location(), self.__paper_level]
 
     def needs_attention(self):
         return self.__paper_level < 20
