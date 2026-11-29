@@ -21,6 +21,30 @@ def find_device(devices, device_id):
     return None
 
 
+def ask_paper_level(prompt, allow_blank=False):
+    while True:
+        paper = input(prompt)
+        if allow_blank and paper == "":
+            return None
+        try:
+            paper = int(paper)
+            if 0 <= paper <= 100:
+                return paper
+            print("Paper level must be between 0 and 100.")
+        except ValueError:
+            print("Paper level must be a number.")
+
+
+def ask_status(prompt, allow_blank=False):
+    while True:
+        status = input(prompt).lower()
+        if allow_blank and status == "":
+            return None
+        if status == "online" or status == "offline":
+            return status
+        print("Invalid status. Enter online or offline.")
+
+
 def add_device(devices):
     print("\n1. Computer")
     print("2. Printer")
@@ -35,20 +59,12 @@ def add_device(devices):
     location = input("Location: ")
 
     if device_type == "1":
-        status = input("Status (online/offline): ")
+        status = ask_status("Status (online/offline): ")
         devices.append(Computer(device_id, name, location, status))
         print("Computer added.")
 
     elif device_type == "2":
-        paper = input("Paper level (0-100): ")
-        if not paper.isdigit():
-            print("Paper level must be a number.")
-            return
-
-        paper = int(paper)
-        if paper < 0 or paper > 100:
-            print("Paper level must be between 0 and 100.")
-            return
+        paper = ask_paper_level("Paper level (0-100): ")
 
         devices.append(Printer(device_id, name, location, paper))
         print("Printer added.")
@@ -81,20 +97,14 @@ def update_device(devices):
         device.set_location(location)
 
     if isinstance(device, Computer):
-        status = input("New status (online/offline): ")
-        if status != "" and not device.set_status(status):
-            print("Invalid status.")
-            return
+        status = ask_status("New status (online/offline, Enter to keep current): ", True)
+        if status is not None:
+            device.set_status(status)
 
     elif isinstance(device, Printer):
-        paper = input("New paper level (0-100): ")
-        if paper != "":
-            if not paper.isdigit():
-                print("Paper level must be a number.")
-                return
-            if not device.set_paper_level(int(paper)):
-                print("Paper level must be between 0 and 100.")
-                return
+        paper = ask_paper_level("New paper level (0-100, Enter to keep current): ", True)
+        if paper is not None:
+            device.set_paper_level(paper)
 
     print("Device updated.")
 
