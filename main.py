@@ -138,6 +138,8 @@ def load_devices():
         with open(FILENAME, "r", newline="") as f:
             reader = csv.reader(f)
             for row in reader:
+                if not row:
+                    continue
                 device = device_from_row(row)
                 if device is not None:
                     devices.append(device)
