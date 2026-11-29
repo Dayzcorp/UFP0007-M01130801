@@ -45,18 +45,30 @@ def ask_status(prompt, allow_blank=False):
         print("Invalid status. Enter online or offline.")
 
 
+def ask_text(prompt):
+    while True:
+        value = input(prompt).strip()
+        if value != "":
+            return value
+        print("This field cannot be empty.")
+
+
 def add_device(devices):
     print("\n1. Computer")
     print("2. Printer")
-    device_type = input("Choose device type: ")
+    while True:
+        device_type = input("Choose device type: ").strip()
+        if device_type == "1" or device_type == "2":
+            break
+        print("Invalid device type.")
 
-    device_id = input("Device ID: ")
+    device_id = ask_text("Device ID: ")
     if find_device(devices, device_id) is not None:
         print("That device ID already exists.")
         return
 
-    name = input("Name: ")
-    location = input("Location: ")
+    name = ask_text("Name: ")
+    location = ask_text("Location: ")
 
     if device_type == "1":
         status = ask_status("Status (online/offline): ")
@@ -68,9 +80,6 @@ def add_device(devices):
 
         devices.append(Printer(device_id, name, location, paper))
         print("Printer added.")
-
-    else:
-        print("Invalid device type.")
 
 
 def search_device(devices):
