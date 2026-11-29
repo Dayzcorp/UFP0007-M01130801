@@ -2,6 +2,8 @@
 
 Option A - Campus Device Monitor
 
-The program keeps track of computers and printers on campus. So far it can view, add, search and update devices. It also shows which devices need attention, saves them to devices.csv when exiting and loads them when starting.
+The program keeps track of computers and printers on campus. It can view, add, search and update devices. It also shows which devices need attention, saves them to devices.csv when exiting and loads them when starting.
+
+The devices.csv file contains sample computers and printers. TESTPLAN.md contains the test cases and results.
 
 To run the program use `python main.py`.
