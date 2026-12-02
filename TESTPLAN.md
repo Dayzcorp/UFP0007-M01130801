@@ -1,6 +1,6 @@
 # Test plan
 
-Tests run on 29 November 2026 using Python in an isolated environment with scripted menu inputs. Each test used a fresh copy of the sample data unless stated otherwise. Student verification is still needed.
+Tests run on 29 November 2026 using Python in an isolated environment with scripted menu inputs. Each test used a fresh copy of the sample data unless stated otherwise.
 
 | No. | Test | Input | Expected result | Actual result | Result |
 | --- | --- | --- | --- | --- | --- |
